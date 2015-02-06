@@ -34,23 +34,24 @@ A new AE Explorer is created by calling the _init_ function. The call to the fun
 
 ## Variables
 
-Users can adjust 6 variables to display in the table: _ID_, _System Organ Class_, _Preferred Term_, _Group_, _Filters_, and _Details_. 
+Users can adjust 6 variables to display in the table: _id_, _major_, _minor_, _group_, _filters_, and _details_. 
 
-_ID_, _System Organ Class_, _Preferred Term_, and _Group_ variables are required for the table to build correctly. The builder automatically detects and lists variable names from the data set that is actively loaded in the table.  The options available within a given drop-down menu are the variables from the loaded data set.
+_id_, _major_, _minor_, and _group_ variables are required for the table to build correctly. The builder automatically detects and lists variable names from the data set that is actively loaded in the table.  The options available within a given drop-down menu are the variables from the loaded data set.
 
-- _ID_ allows the user to select the variable name associated with the individual participant IDs
-- _System Organ Class_ allows the user to select the variable name associated with the system organ class terms 
-- _Preferred Term_ allows the user to select the variable name associated with the preferred terms  
-- _Group_ allows the user to select the groups you want to compare in the Groups columns of the table. Select “[None]” for collapsed study-wide rates in a single column. 
-- _Filters_ allows the user to select which filter options are available to users in the final build of the table
-- _Details_ allows the user to select which variables are displayed in the Show Details view
+- _id_ allows the user to select the variable name associated with the individual participant IDs
+- _major_ allows the user to select the variable name associated with the system organ class terms 
+- _minor_ allows the user to select the variable name associated with the preferred terms  
+- _group_ allows the user to select the variable name associated with the grouping variable; data for each group is displayed as a column in the Groups section of the table; selecting “[None]” will collapse all the data into a single column 
+- _filters_ allows the user to select which filter options are available to users in the final build of the table
+- _details_ allows the user to select which variables are displayed in the _Show Details_ view
 
 ## Settings
 
-Users can adjust 3 settings to table display: _Group Settings_, _Filter Settings_, and _Display Defaults_.
+Users can adjust 3 settings to table display: _groups_, _filterSettings_, and _defaults_.
 
-- _Group Settings_ allows the user to toggle on/off groups to be displayed in the table. 
-- _Filter Settings_ allows the user to set the labels for the filter variables selected (see UR3.4). Leaving the box blank will default to the variable name in the data set. 
-- _Display Defaults-Maximum prevalence_ allows the user to determine the default table view for the prevalence filter 
-- _Display Defaults-Preferred Terms_ allows the user to set the nested Preferred Term rows are to hide or show by default 
-- _Display Defaults-Difference Column_ allows the user to set the Difference Column to hide or show by default. 
+- _groups_ allows the user to modify details for the groups that will be displayed in the table if you want to change the default values created when you specified the _group_ variable; use "key" to identify the group title; use "n" to set the population count for the group; use "selected":true to show the group and "selected":false to hide the group
+- _filterSettings_ allows the user to set the labels for the filter variables selected; use "key" to delineate the column title in the raw data; use "label" to give the data a human-readable title
+- _defaults_ allows the user to set default options for the initial display of three elements
+    - _maxPrevalence_ sets prevalence filter (numeric data) for the display (e.g., "5.0" filters data to only show rows where at least one group variable had an incidence of 5% or more)
+    - _prefTerms_ sets default display for the nested preferred terms (_minor_ variable); options are to "hide" or "show"
+    - _diffCol_ sets default display for the _Difference Between Groups_ column; options are to "hide" or "show"
