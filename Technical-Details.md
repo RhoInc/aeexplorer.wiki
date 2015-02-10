@@ -19,6 +19,7 @@ A new AE Explorer is created by calling the _init_ function. The call to the fun
         "details":[]
     };
     
+    //Specify settings for groups, filters and display preferences
     var settings = {
         "groups": [
             {"key":"Peanut Avoidance","n":321,"selected":true}, 
@@ -34,6 +35,7 @@ A new AE Explorer is created by calling the _init_ function. The call to the fun
         ]
     };
 
+    //Initialize the AE table
     table.init(dataElement, dataPath, variables, settings);
 
 ## Variables
