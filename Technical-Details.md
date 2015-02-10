@@ -1,11 +1,15 @@
 ## Creating an Instance
 
 A new AE Explorer is created by calling the _init_ function. The call to the function to produce [this example](http://graphics.rhoworld.com/tools/aeexplorer/example1) is below:
-
+     
+    //Location to render the table (must be valid css)
     var dataElement = ".graphic-wrapper";
 
+    //File path for the adverse event data set with 1 record per AE with 
+    //placeholder rows for participants with no exacerbations)
     var dataPath = "../../../studies/leap/aes/explorer/adae1_leap.csv"
 
+    //Specify column names in the raw data
     var variables = {
         "id":"A_ID",
         "major":"AESOC",
@@ -14,7 +18,7 @@ A new AE Explorer is created by calling the _init_ function. The call to the fun
         "filters":["AEOUTC","AETRTC","AESEVC","AERELC","AESERC"],
         "details":[]
     };
-
+    
     var settings = {
         "groups": [
             {"key":"Peanut Avoidance","n":321,"selected":true}, 
