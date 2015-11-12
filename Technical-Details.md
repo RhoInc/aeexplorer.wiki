@@ -61,3 +61,14 @@ Users can adjust 3 settings to table display: _groups_, _filterSettings_, and _d
     - _maxPrevalence_ sets prevalence filter (numeric data) for the display (e.g., "5.0" filters data to only show rows where at least one group variable had an incidence of 5% or more)
     - _prefTerms_ sets default display for the nested preferred terms (_minor_ variable); options are to "hide" or "show"
     - _diffCol_ sets default display for the _Difference Between Groups_ column; options are to "hide" or "show"
+
+## Required libraries
+
+The AE explorer has several dependencies:
+
+- jquery
+- bootstrap
+- jquery-dataTables
+- D3. For D3, use version v3.3.6. A change in d3.merge() after that release breaks the AE Table. We plan to update the AE table in a future release. 
+
+```
