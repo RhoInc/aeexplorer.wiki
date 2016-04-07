@@ -55,7 +55,7 @@ _id_, _major_, _minor_, and _group_ variables are required for the table to buil
 
 Users can adjust 3 settings to table display: _groups_, _filterSettings_, and _defaults_.
 
-- _groups_ allows the user to modify details for the groups that will be displayed in the table.  The order of the _groups_ array dictates the order of the columns, "key" sets the group title, "n" sets the population count for the group, and "selected":<true/false> displays/hides the group.
+- _groups_ allows the user to modify details for the groups that will be displayed in the table.  The order of the _groups_ array dictates the order of the columns, "key" sets the group title, "n" sets the population count for the group, and "selected":&lt;true/false&gt; displays/hides the group.
 - _filterSettings_ allows the user to set the labels for the filter variables selected; use "key" to delineate the column title in the raw data; use "label" to give the data a human-readable title
 - _defaults_ allows the user to set default options for the initial display of three elements
     - _maxPrevalence_ sets prevalence filter (numeric data) for the display (e.g., "5.0" filters data to only show rows where at least one group variable had an incidence of 5% or more)
