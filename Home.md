@@ -16,3 +16,5 @@ The AE Explorer contains all of the information available in standard listings, 
 - filter according to causality and severity
 - select events based on a minimum incidence threshold (e.g., AEs with prevalence >5%)
 
+##Examples
+- [Basic Example with 3 groups](https://bl.ocks.org/jwildfire/b04788be10333e2dd55437807145fb51)
