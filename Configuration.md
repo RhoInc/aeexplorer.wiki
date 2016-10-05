@@ -46,7 +46,7 @@ The CSS selector and settings object can then be passed to the `aeTable()` facto
     var aeTable = aeTable('body', settings);
 ```
 
-Having called _aeTable_, the data array is passed to the _aeTable().init()_ method
+Having called _aeTable()_, the data array is passed to the _aeTable().init()_ method
 
 ```javascript
   //Adverse event data file path with one record per AE as well as rows for any participants
@@ -100,7 +100,7 @@ lower-level term variable name
 
 `string`
 
-group variable name, each value of which displays in its own column in the AE table unless (`settings.groups`)[https://github.com/RhoInc/aeexplorer/wiki/AE-Table-Configuration#settingsgroups] is defined
+group variable name, each value of which displays in its own column in the AE table unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/AE-Table-Configuration#settingsgroups) is defined
 
 **default:** `'ARM'`
 
