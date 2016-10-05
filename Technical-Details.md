@@ -1,7 +1,8 @@
 ## Creating an Instance
 
 A new AE Explorer is created by calling the _init_ function. The call to the function to produce [this example](http://bl.ocks.org/samussiah/raw/90e524b9ef2fdf8214d491aaca4cd3b3/) is below:
-     
+
+```javascript
   //HTML element in which to render the table (must be valid css)
     var element = 'body';
 
@@ -57,6 +58,7 @@ A new AE Explorer is created by calling the _init_ function. The call to the fun
       //Initialize the AE table object with the init() method, which takes one argument: an array of data.
         aeTable.init(data);
     });
+```
 
 ## Settings
 
