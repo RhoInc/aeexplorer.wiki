@@ -68,55 +68,55 @@ an object passed to `aeTable()` which controls four facets of the AE table: inpu
 
 ## Input variables
 
-Users can specify four variables which inform the AE table:
+Users can specify four variables which inform the AE table and an array of variables (`settings.details`) which will appear in the detail listing:
 
-### `settings.id`
+### settings.id
 
 `string`
 
-participant ID column
+participant ID variable name
 
 **default:** `'USUBJID'`
 
-### `settings.major`
+### settings.major
 
 `string`
 
-higher-level term column
+higher-level term variable name
 
 **default:** `'AEBODSYS'`
 
-### `settings.minor`
+### settings.minor
 
 `string`
 
-lower-level term column
+lower-level term variable name
 
 **default:** `'AEDECOD'`
 
-### `settings.group`
+### settings.group
 
 `string`
 
-group column
+group variable name, each value of which displays in its own column in the AE table unless (`settings.groups`)[https://github.com/RhoInc/aeexplorer/wiki/AE-Table-Configuration#settingsgroups] is defined
 
 **default:** `'ARM'`
 
-* _id_ (**default:** `'USUBJID'`)
-* _major_ (**default:** `'AEBODSYS'`)
-* _minor_ (**default:** `'AEDECOD'`)
-* _group_ (**default:** `'ARM'`)
+### settings.details
 
+`array`
 
+an array listing each variable to display in the detail listing; if empty or unspecified, all variables in input data file will appear in detail listing
 
-- _id_ allows the user to select the variable name associated with the individual participant IDs
-- _major_ allows the user to select the variable name associated with the system organ class terms 
-- _minor_ allows the user to select the variable name associated with the preferred terms  
-- _group_ allows the user to select the variable name associated with the grouping variable; data for each group is displayed as a column in the Groups section of the table; selecting “[None]” will collapse all the data into a single column 
-- _filters_ allows the user to select which filter options are available to users in the final build of the table
-- _details_ allows the user to select which variables are displayed in the _Show Details_ view
+**default:** `[]`
 
-## Settings
+## settings.groups
+
+`array`
+
+an array of objects of the form {key: 'value'}, e.g. {key: 'Treatment A'}; if nonempty, only those groups specified will appear in the AE table
+
+## settings.filters
 
 Users can adjust 3 settings to table display: _groups_, _filterSettings_, and _defaults_.
 
