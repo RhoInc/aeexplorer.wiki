@@ -1,48 +1,77 @@
 ## Creating an Instance
 
-A new AE Explorer is created by calling the _init_ function. The call to the function to produce [this example](http://graphics.rhoworld.com/tools/aeexplorer/example1) is below:
+A new AE Explorer is created by calling the _init_ function. The call to the function to produce [this example](http://bl.ocks.org/samussiah/raw/90e524b9ef2fdf8214d491aaca4cd3b3/) is below:
      
-    //Location to render the table (must be valid css)
-    var dataElement = ".graphic-wrapper";
+  //HTML element in which to render the table (must be valid css)
+    var element = 'body';
 
-    //File path for the adverse event data set with 1 record per AE with 
-    //placeholder rows for participants with no exacerbations)
-    var dataPath = "../../../studies/leap/aes/explorer/adae1_leap.csv"
+  //Adverse event data file path with one record per AE as well as rows for any participants
+  //without any adverse events
+    var dataFile = 'ae_explorer.csv'
 
-    //Specify column names in the raw data
-    var variables = {
-        "id":"A_ID",
-        "major":"AESOC",
-        "minor":"AEPT",
-        "group":"TRTC",
-        "filters":["AEOUTC","AETRTC","AESEVC","AERELC","AESERC"],
-        "details":[]
-    };
-    
-    //Specify settings for groups, filters and display preferences
-    var settings = {
-        "groups": [
-            {"key":"Peanut Avoidance","n":321,"selected":true}, 
-            {"key":"Peanut Consumption","n":319,"selected":true}
-        ],
-        "defaults":{"maxPrevalence":"0.0","prefTerms":"Hide","diffCol":"Show"},
-        "filterSettings":[
-            {"key":"AEOUTC","label":"Outcome"},
-            {"key":"AETRTC","label":"Treatment Required"},
-            {"key":"AESEVC","label":"Severity"},
-            {"key":"AERELC","label":"Related?"},
-            {"key":"AESERC","label":"Serious?"}
-        ]
-    };
+  //Settings object which specifies variable names, group values, filters, and display defaults.
+    var settings =
+        {variables: // Variable name
+            {'id': 'USUBJID' // Participant ID
+            ,'major': 'AESOC' // Higher-level term
+            ,'minor': 'AEDECOD' // Lower-level term
+            ,'group': 'ARM' // Group
+            ,'details': // Detail listing columns
+                ['USUBJID'
+                ,'AGE'
+                ,'RACE'
+                ,'AESTDTC'
+                ,'AESTDY'
+                ,'AEENDTC'
+                ,'AEENDY'
+                ,'AETERM'
+                ,'AEDECOD'
+                ,'AESOC'
+                ,'AESER'
+                ,'AESEV'
+                ,'AEREL']}
 
-    //Initialize the AE table
-    table.init(dataElement, dataPath, variables, settings);
+        ,groups: // Group value specification of the form {key: value}, e.g. {key: 'Group A'}
+            []
 
-## Variables
+        ,filters: // Filter specification of the form {value_col: value, label: value}, e.g. {value_col: 'AESER', label: 'Serious?'}
+            [   {'value_col': 'AESER'
+                ,'label': 'Serious?'}
+            ,   {'value_col': 'AESEV'
+                ,'label': 'Severity'}
+            ,   {'value_col': 'AEREL'
+                ,'label': 'Relationship'}]
 
-Users can adjust 6 variables to display in the table: _id_, _major_, _minor_, _group_, _filters_, and _details_. 
+        ,defaults: // Display defaults
+            {'totalCol': 'Show' // Display total column? <'Show'/'Hide'>
+            ,'diffCol': 'Show' // Display difference column? <'Show'/'Hide'>
+            ,'prefTerms': 'Hide' // Initially display lower-level term? <'Show'/'Hide'>
+            ,'maxPrevalence': 0 // Initial maximum prevalence filter value <0-100>}
+        };
 
-_id_, _major_, _minor_, and _group_ variables are required for the table to build correctly. The builder automatically detects and lists variable names from the data set that is actively loaded in the table.  The options available within a given drop-down menu are the variables from the loaded data set.
+  //Initialize AE table with two arguments: an HTML element and a settings object.
+    var aeTable = aeTable(element, settings);
+
+  //Read in the data file with d3.csv.
+    d3.csv(dataFile, function(error, data) {
+      //Initialize the AE table object with the init() method, which takes one argument: an array of data.
+        aeTable.init(data);
+    });
+
+## Settings
+
+The settings object passed to the aeTable function controls four facets of the AE table: input variables, group column values, filter settings, and display defaults.
+
+### Input variables
+
+Users can specify four variables which inform the AE table:
+
+* _id_ (default: 'USUBJID')
+* _major_ (default: 'AEBODSYS')
+* _minor_ (default: 'AEDECOD')
+* _group_ (default: 'ARM')
+
+
 
 - _id_ allows the user to select the variable name associated with the individual participant IDs
 - _major_ allows the user to select the variable name associated with the system organ class terms 
