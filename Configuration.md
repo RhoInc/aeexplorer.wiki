@@ -39,27 +39,6 @@ The AE Table requires three inputs: an HTML element, a settings object, and a da
         };
 ```
 
-The CSS selector and settings object can then be passed to the `aeTable()` factory function:
-
-```javascript
-  //Initialize AE table with two arguments: an HTML element and a settings object.
-    var aeTable = aeTable('body', settings);
-```
-
-Having called _aeTable()_, the data array is passed to the _aeTable().init()_ method
-
-```javascript
-  //Adverse event data file path with one record per AE as well as rows for any participants
-  //without any adverse events
-    var dataFile = 'ae_explorer.csv'
-
-  //Read in the data file with d3.csv.
-    d3.csv(dataFile, function(error, data) {
-      //Initialize the AE table object with the init() method, which takes one argument: an array of data.
-        aeTable.init(data);
-    });
-```
-
 # settings
 
 `object`
