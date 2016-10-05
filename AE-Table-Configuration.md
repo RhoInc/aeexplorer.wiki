@@ -60,13 +60,47 @@ Having called _aeTable_, the data array is passed to the _aeTable().init()_ meth
     });
 ```
 
-# Settings
+# settings
 
-The settings object passed to the `aeTable()` controls four facets of the AE table: input variables, group column values, filter settings, and display defaults.
+`object`
+
+an object passed to `aeTable()` which controls four facets of the AE table: input variables, group column values, filter settings, and display defaults
 
 ## Input variables
 
 Users can specify four variables which inform the AE table:
+
+### `settings.id`
+
+`string`
+
+participant ID column
+
+**default:** `'USUBJID'`
+
+### `settings.major`
+
+`string`
+
+higher-level term column
+
+**default:** `'AEBODSYS'`
+
+### `settings.minor`
+
+`string`
+
+lower-level term column
+
+**default:** `'AEDECOD'`
+
+### `settings.group`
+
+`string`
+
+group column
+
+**default:** `'ARM'`
 
 * _id_ (**default:** `'USUBJID'`)
 * _major_ (**default:** `'AEBODSYS'`)
