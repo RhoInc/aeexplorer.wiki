@@ -1,23 +1,14 @@
-## Creating an Instance
-
-A new AE Explorer is created by calling the _init_ function. The call to the function to produce [this example](http://bl.ocks.org/samussiah/raw/90e524b9ef2fdf8214d491aaca4cd3b3/) is below:
+The AE Table requires three inputs: an HTML element, a configuration object, and a data array.  The HTML element can be any valid CSS selector while the configuration object should describe the data and the AE Table defaults.  The configuration object for [this example](http://bl.ocks.org/samussiah/raw/90e524b9ef2fdf8214d491aaca4cd3b3/) appears below:
 
 ```javascript
-  //HTML element in which to render the table (must be valid css)
-    var element = 'body';
-
-  //Adverse event data file path with one record per AE as well as rows for any participants
-  //without any adverse events
-    var dataFile = 'ae_explorer.csv'
-
   //Settings object which specifies variable names, group values, filters, and display defaults.
     var settings =
-        {variables: // Variable name
-            {'id': 'USUBJID' // Participant ID
-            ,'major': 'AESOC' // Higher-level term
-            ,'minor': 'AEDECOD' // Lower-level term
-            ,'group': 'ARM' // Group
-            ,'details': // Detail listing columns
+        {variables:
+            {'id': 'USUBJID'
+            ,'major': 'AESOC'
+            ,'minor': 'AEDECOD'
+            ,'group': 'ARM'
+            ,'details':
                 ['USUBJID'
                 ,'AGE'
                 ,'RACE'
@@ -31,27 +22,36 @@ A new AE Explorer is created by calling the _init_ function. The call to the fun
                 ,'AESER'
                 ,'AESEV'
                 ,'AEREL']}
-
-        ,groups: // Group value specification of the form {key: value}, e.g. {key: 'Group A'}
+        ,groups:
             []
-
-        ,filters: // Filter specification of the form {value_col: value, label: value}, e.g. {value_col: 'AESER', label: 'Serious?'}
+        ,filters:
             [   {'value_col': 'AESER'
                 ,'label': 'Serious?'}
             ,   {'value_col': 'AESEV'
                 ,'label': 'Severity'}
             ,   {'value_col': 'AEREL'
                 ,'label': 'Relationship'}]
-
-        ,defaults: // Display defaults
-            {'totalCol': 'Show' // Display total column? <'Show'/'Hide'>
-            ,'diffCol': 'Show' // Display difference column? <'Show'/'Hide'>
-            ,'prefTerms': 'Hide' // Initially display lower-level term? <'Show'/'Hide'>
-            ,'maxPrevalence': 0 // Initial maximum prevalence filter value <0-100>}
+        ,defaults:
+            {'totalCol': 'Show'
+            ,'diffCol': 'Show'
+            ,'prefTerms': 'Hide'
+            ,'maxPrevalence': 0}
         };
+```
 
+The CSS selector and configuration object can then be passed to the _aeTable()_ factory function:
+
+```javascript
   //Initialize AE table with two arguments: an HTML element and a settings object.
-    var aeTable = aeTable(element, settings);
+    var aeTable = aeTable('body', settings);
+```
+
+Having called _aeTable_, the data array is passed to the _aeTable().init()_ method
+
+```javascript
+  //Adverse event data file path with one record per AE as well as rows for any participants
+  //without any adverse events
+    var dataFile = 'ae_explorer.csv'
 
   //Read in the data file with d3.csv.
     d3.csv(dataFile, function(error, data) {
