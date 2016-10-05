@@ -1,4 +1,4 @@
-The AE Table requires three inputs: an HTML element, a configuration object, and a data array.  The HTML element can be any valid CSS selector while the configuration object should describe the data and the AE Table defaults.  The configuration object for [this example](http://bl.ocks.org/samussiah/raw/90e524b9ef2fdf8214d491aaca4cd3b3/) appears below:
+The AE Table requires three inputs: an HTML element, a settings object, and a data array.  The HTML element can be any valid CSS selector while the settings object should describe the data and the AE Table defaults.  The settings object for [this example](http://bl.ocks.org/samussiah/raw/90e524b9ef2fdf8214d491aaca4cd3b3/) appears below:
 
 ```javascript
   //Settings object which specifies variable names, group values, filters, and display defaults.
@@ -39,7 +39,7 @@ The AE Table requires three inputs: an HTML element, a configuration object, and
         };
 ```
 
-The CSS selector and configuration object can then be passed to the _aeTable()_ factory function:
+The CSS selector and settings object can then be passed to the `aeTable()` factory function:
 
 ```javascript
   //Initialize AE table with two arguments: an HTML element and a settings object.
@@ -60,18 +60,18 @@ Having called _aeTable_, the data array is passed to the _aeTable().init()_ meth
     });
 ```
 
-## Settings
+# Settings
 
-The settings object passed to the aeTable function controls four facets of the AE table: input variables, group column values, filter settings, and display defaults.
+The settings object passed to the `aeTable()` controls four facets of the AE table: input variables, group column values, filter settings, and display defaults.
 
-### Input variables
+## Input variables
 
 Users can specify four variables which inform the AE table:
 
-* _id_ (default: 'USUBJID')
-* _major_ (default: 'AEBODSYS')
-* _minor_ (default: 'AEDECOD')
-* _group_ (default: 'ARM')
+* _id_ (**default:** `'USUBJID'`)
+* _major_ (**default:** `'AEBODSYS'`)
+* _minor_ (**default:** `'AEDECOD'`)
+* _group_ (**default:** `'ARM'`)
 
 
 
