@@ -66,11 +66,13 @@ Having called _aeTable_, the data array is passed to the _aeTable().init()_ meth
 
 an object passed to `aeTable()` which controls four facets of the AE table: input variables, group column values, filter settings, and display defaults
 
-## Input variables
+## settings.variables
 
-Users can specify four variables which inform the AE table and an array of variables (`settings.details`) which will appear in the detail listing:
+`object`
 
-### settings.id
+an object which informs the AE table and the detail listing:
+
+### variables.id
 
 `string`
 
@@ -78,7 +80,7 @@ participant ID variable name
 
 **default:** `'USUBJID'`
 
-### settings.major
+### variables.major
 
 `string`
 
@@ -86,7 +88,7 @@ higher-level term variable name
 
 **default:** `'AEBODSYS'`
 
-### settings.minor
+### variables.minor
 
 `string`
 
@@ -94,7 +96,7 @@ lower-level term variable name
 
 **default:** `'AEDECOD'`
 
-### settings.group
+### variables.group
 
 `string`
 
@@ -102,7 +104,7 @@ group variable name, each value of which displays in its own column in the AE ta
 
 **default:** `'ARM'`
 
-### settings.details
+### variables.details
 
 `array`
 
@@ -114,15 +116,44 @@ an array listing each variable to display in the detail listing; if empty or uns
 
 `array`
 
-an array of objects of the form {key: 'value'}, e.g. {key: 'Treatment A'}; if nonempty, only those groups specified will appear in the AE table
+an array of objects of the form 1{key: 'value'}1, e.g. 1{key: 'Treatment A'}1; if nonempty, only those groups specified will appear in the AE table
 
 ## settings.filters
 
-Users can adjust 3 settings to table display: _groups_, _filterSettings_, and _defaults_.
+`array`
 
-- _groups_ allows the user to modify details for the groups that will be displayed in the table.  The order of the _groups_ array dictates the order of the columns, "key" sets the group title, "n" sets the population count for the group, and "selected":&lt;true/false&gt; displays/hides the group.
-- _filterSettings_ allows the user to set the labels for the filter variables selected; use "key" to delineate the column title in the raw data; use "label" to give the data a human-readable title
-- _defaults_ allows the user to set default options for the initial display of three elements
-    - _maxPrevalence_ sets prevalence filter (numeric data) for the display (e.g., "5.0" filters data to only show rows where at least one group variable had an incidence of 5% or more)
-    - _prefTerms_ sets default display for the nested preferred terms (_minor_ variable); options are to "hide" or "show"
-    - _diffCol_ sets default display for the _Difference Between Groups_ column; options are to "hide" or "show"
+an array of objects, one per filter, of the form `{value_col: 'value', label: 'value'}`, e.g. `{value_col: 'AESER', label: 'Serious?'}
+
+## settings.defaults
+
+an array of default settings
+
+### defaults.maxPrevalence
+
+`number`
+
+filters out any higher- and lower-level rows without at least one group rate above specified value
+
+### defaults.totalCol
+
+`string`
+
+specifies whether or not to render a total column
+
+**default:** `'Show'`
+
+### defaults.diffCol
+
+`string`
+
+specifies whether or not to render a column of graphical differences
+
+**default:** `'Show'`
+
+### defaults.prefTerms
+
+`string`
+
+specifies whether or not to initially display all lower-level rows
+
+**default:** `'Hide'`
