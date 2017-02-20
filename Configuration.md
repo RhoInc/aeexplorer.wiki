@@ -1,55 +1,17 @@
-The AE Table requires three inputs: an HTML element, a settings object, and a data array.  The HTML element can be any valid CSS selector while the settings object should describe the data and the AE Table defaults.  The settings object for [this example](http://bl.ocks.org/samussiah/raw/90e524b9ef2fdf8214d491aaca4cd3b3/) appears below:
+#Overview
+The most straightforward way to customize an AE Table is by using a configuration object whose properties describe the chart's behavior and appearance. Parameters for the `config` object are described in detail below. All defaults can be over-written by users when creating an AE Explorer. 
 
-```javascript
-  //Settings object which specifies variable names, group values, filters, and display defaults.
-    var settings =
-        {variables:
-            {'id': 'USUBJID'
-            ,'major': 'AESOC'
-            ,'minor': 'AEDECOD'
-            ,'group': 'ARM'
-            ,'details':
-                ['USUBJID'
-                ,'AGE'
-                ,'RACE'
-                ,'AESTDTC'
-                ,'AESTDY'
-                ,'AEENDTC'
-                ,'AEENDY'
-                ,'AETERM'
-                ,'AEDECOD'
-                ,'AESOC'
-                ,'AESER'
-                ,'AESEV'
-                ,'AEREL']}
-        ,groups:
-            []
-        ,filters:
-            [   {'value_col': 'AESER'
-                ,'label': 'Serious?'}
-            ,   {'value_col': 'AESEV'
-                ,'label': 'Severity'}
-            ,   {'value_col': 'AEREL'
-                ,'label': 'Relationship'}]
-        ,defaults:
-            {'totalCol': 'Show'
-            ,'diffCol': 'Show'
-            ,'prefTerms': 'Hide'
-            ,'maxPrevalence': 0}
-        };
-```
-
-# settings
+# config
 
 `object`
 
-an object passed to `aeTable()` which controls four facets of the AE table: input variables, group column values, filter settings, and display defaults
+an object passed to `aeTable()` which controls the settings and appearance of the output. 
 
 ## settings.variables
 
 `object`
 
-an object which informs the AE table and the detail listing:
+an object that specifies how to map columns from the data file to the chart settings .
 
 ### variables.id
 
@@ -85,27 +47,62 @@ group variable name, each value of which displays in its own column in the AE ta
 
 ### variables.details
 
-`array`
+`array` of `object`
 
 an array listing each variable to display in the detail listing; if empty or unspecified, all variables in input data file will appear in detail listing
 
 **default:** `[]`
 
+#### details[].value_col
+`character`
+
+Field in the `data` object to be in the details table.
+
+### details[].label
+`character`
+
+Label for the details table header.  
+
+### variables.filters
+`array`
+
+An array of objects specifying categorical data filters to be included with the histogram. 
+
+**default:** `null`
+
+#### filters[].value_col
+`character`
+
+Field in the `data` object to be used for the filter. All values treated as categorical. 
+
+#### filters[].label
+`character`
+
+Label for the filter.  
+
+#### filters[].type
+`character`
+
+Specify whether the filter applies to participants or events, like so:
+
+```
+var settings = 
+filters: [
+  {'value_col': 'SITEID','label': 'Site ID','type': 'participant' },
+  {'value_col': 'AESER','label': 'Serious AE?','type': 'event' }
+]
+```
+ 
 ## settings.groups
+`array` of `character`
 
-`array`
+An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.maxGroups` levels are specified the chart throw an error and will not render.
 
-an array of objects of the form 1{key: 'value'}1, e.g. 1{key: 'Treatment A'}1; if nonempty, only those groups specified will appear in the AE table
-
-## settings.filters
-
-`array`
-
-an array of objects, one per filter, of the form `{value_col: 'value', label: 'value'}`, e.g. `{value_col: 'AESER', label: 'Serious?'}
+**default:** `null` (all possible levels are used)
 
 ## settings.defaults
 
-an array of default settings
+an array of default settings regarding appearance of the tables
 
 ### defaults.maxPrevalence
 
@@ -113,26 +110,43 @@ an array of default settings
 
 filters out any higher- and lower-level rows without at least one group rate above specified value
 
-### defaults.totalCol
-
-`string`
-
-specifies whether or not to render a total column
-
-**default:** `'Show'`
-
 ### defaults.diffCol
 
-`string`
+`boolean`
 
 specifies whether or not to render a column of graphical differences
 
 **default:** `'Show'`
 
+### defaults.totalCol
+
+`boolean`
+
+specifies whether or not to render a column showing overall rates across all groups
+
+**default:** `true`
+
 ### defaults.prefTerms
 
-`string`
+`boolean`
 
 specifies whether or not to initially display all lower-level rows
 
-**default:** `'Hide'`
+**default:** `false`
+
+### defaults.maxGroups
+
+`number`
+
+Maximum number of group levels allowed. Display gets ugly with more than a handful of columns, and browser performance deteriorates quickly (and may lock up) after a few dozen levels. 
+
+**default:** `6`
+
+### defaults.placeholderFlag
+
+`object`
+
+Object to specify how to identify placeholder rows for participants with no AEs. 
+
+**default:** `{'value_col':"AEBODSYS", 'values':["NA"]}`
+
