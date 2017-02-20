@@ -26,7 +26,7 @@ Adverse events are undesirable experiences associated with the use of a medical 
 In the simplest case, using a dataset matching all default requirements, the chart can be created with a single line of code.
 
 ```javascript
-safetyHistogram('#chartLocation', {}).init(data);
+aeTable('#chartLocation', {}).init(data);
 ```
 
 The code to load a comma-delimited data set and initialize a customized chart, with filters and simple data mappings, looks like this: 
