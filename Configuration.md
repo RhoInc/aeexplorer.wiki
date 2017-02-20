@@ -150,3 +150,49 @@ Object to specify how to identify placeholder rows for participants with no AEs.
 
 **default:** `{'value_col':"AEBODSYS", 'values':["NA"]}`
 
+## settings.plotSettings
+`object`
+
+Object to specify the appearance of the plots embedded in the table rows.
+
+### plotSettings.h
+`number`
+
+height of the plot svg in pixels 
+
+**default:** `15`
+
+### plotSettings.w
+`number`
+
+height of the plot svg in pixels 
+
+**default:** `200`
+
+### plotSettings.r
+`number`
+
+radius of the plotted points in pixels 
+
+**default:** `7`
+
+### plotSettings.margin
+`object`
+
+object specifying the dot plot margins
+
+**default:** `{'left':40, 'right':40}`
+
+### plotSettings.diffMargin
+`object`
+
+object specifying the margins for the difference diamonds plot
+
+**default:** `{'left':5, 'right':5}`
+
+## settings.validation
+`boolean`
+
+Experimental setting that facilitates creation a comma-delimited data set of the current view of the data. 
+
+**default:**  `false`
