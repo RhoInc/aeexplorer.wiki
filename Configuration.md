@@ -41,7 +41,7 @@ lower-level term variable name
 
 `string`
 
-group variable name, each value of which displays in its own column in the AE table unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/Configuration#settingsgroups) is defined
+group variable name, each value of which displays in its own column in the AE table unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/Configuration#settingsgroups) is defined.  
 
 **default:** `'ARM'`
 
