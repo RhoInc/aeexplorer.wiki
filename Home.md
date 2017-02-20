@@ -1,5 +1,3 @@
-** Wiki is being updated for coming release of v3.0.0 **
-
 # Overview
 The AE Explorer is a javascript library that allows users to dynamically query adverse event (AE) data in real time. A typical AE Explorer looks like this: 
 
