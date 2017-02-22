@@ -3,18 +3,6 @@
 ## Filter by Prevalence
 This is a text box feature which is used to filter out all adverse events below the percentage entered. The default is 0%, but the default value can be adjusted according to the user's needs. Users can type any alphanumeric value into this box. Values must be numeric for the filter to work. After hitting Enter or clicking outside the box, the Explorer will hide the data rows where the prevalence for all groups is below the threshold entered. If any group has a prevalence at or above the threshold entered, it will be displayed on screen with all nested categories shown. To return to the default view, the user must either refresh the page or enter 0 into the filter box and again hit Enter or click outside the box.
 
-## Filter by Serious Event
-This menu is used to filter serious events in the data set. The default is set to include all events, but can be manipulated to include events that are only marked as serious or events that are only marked as non-serious. 
-	
-## Filter by Severity
-This menu displays a listing of the adverse event severity levels in the data set. The current severity levels captured are mild, moderate, and severe. The default is to display all severity levels. 
-
-## Filter by Relationship
-This menu displays a listing of the relatedness categories in the data set. The options included in the chart are not related, unlikely related, probably related, definitely related. The default is to display all categories.
-	
-## Filter by Outcome
-This menu displays  a listing of the outcome categories in the data set. The options included in the chart are recovered; resolved without sequelae; resolved, recovered, and resolved with sequelae 
-	
 ## Toggle Between Participant and Event Summaries
 This toggle option allows the user to view the adverse events data by participant or event. Summarizing AEs by participant presents the number of participants who experienced an AE of the corresponding category at least once by group. Summarizing AEs by event presents the number of events of the corresponding category by group. The chart defaults to display the participant data, which displays the adverse events. 
 	 
@@ -52,4 +40,4 @@ Clicking on a category or any of its preferred terms will open the Show Details 
 The Return to the Summary View button is only visible if users have clicked on the Show details view for a given category. Clicking on this button returns users to the default Interactive Explorer view.
 	
 ## Filter by pre-selected characteristics
-The chart can be configured to have any number of data filters. Each specified filter has a drop-down menu that is used to filter the visit data that is displayed in the chart.
+The chart can be configured to have any number of data filters, including filters on participant data and filters on event data. Each specified filter has a drop-down menu that is used to filter the visit data that is displayed in the chart.
