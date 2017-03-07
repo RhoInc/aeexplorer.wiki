@@ -1,37 +1,39 @@
 # Data Guidelines
 AE Explorers are initialized using JSON data files that match the format created by [d3.csv()](https://github.com/mbostock/d3/wiki/CSV). The chart requires a data set with one record per adverse event with placeholder rows added for participants who didn't experience any adverse events over the course of the study. The chart uses column names from the AdAM data standard by default, but can be customized to work with any column names as long as the data structure is as expected. 
 
-# Data Specification for Default Chart
-The following columns are expected in a data file used to create an AE Explorer. 
+# Default Chart
+The following columns data specification and settings are used to create an AE Explorer. 
 
-| Settings Variable | Variable            | Description                                   | Default   | Required? |
-|-------------------|---------------------|-----------------------------------------------|-----------|-----------|
-| id                | Participant ID      | Unique participant identifier                 | USUBJID   | Y         |
-| major             | Major Category      | Name of high-level row grouping               | AEBODYSYS | Y         |
-| minor             | Minor Category      | Name of low-level row grouping                | AEDECOD   | Y         |
-| group             | Group Variable      | Column grouping                               | ARM       | Y         |
+## Data Specification
+| Settings Variable | Variable            | Default   | Required? |
+|-------------------|---------------------|-----------|-----------|
+| id                | Participant ID      | USUBJID   | Y         |
+| major             | Major Category      | AEBODYSYS | Y         |
+| minor             | Minor Category      | AEDECOD   | Y         |
+| group             | Group Variable      | ARM       | Y         |
 
+## Settings Object
 No customization is needed to initialize a chart when the `data` object contains all default variables above. Just pass an empty object (`{}`) for `settings` and initialize the chart like so: `aeTable("body",{}).init(data)`
 
 # Data Specifications for Customized Chart with Queries
 The following data specs and chart settings can be used to create a chart with several custom filters, including Sex, Race and Query Status
 
 ## Data Specification
-| Settings Variable | Variable            | Description                                   | Default   | Required? |
-|-------------------|---------------------|-----------------------------------------------|-----------|-----------|
-| id                | Participant ID      | Unique participant identifier                 | USUBJID   | Y         |
-| major             | Major Category      | Name of high-level row grouping               | AEBODYSYS | Y         |
-| minor             | Minor Category      | Name of low-level row grouping                | AEDECOD   | Y         |
-| group             | Group Variable      | Column grouping                               | ARM       | Y         |
-| filter            | AE Seriousness      | AE Seriousness                                | AESER     | Y         |
-| filter            | AE Severity         | AE Severity                                   | AESEV     | Y         |
-| filter            | AE Relationship     | AE Relationship to Treatment                  | AEREL     | Y         |
-| filter            | AE Outcome          | Outcome of AE                                 | AEOUT     | Y         |
-| filter            | Site ID             | Participant Site ID                           | SITEID    | Y         |
-| filter            | Treatment Arm       | Participant Treatment Arm                     | ARM       | Y         |
-| filter            | Sex                 | Participant Sex                               | SEX       | Y         |
-| filter            | Race                | Participant Race                              | RACE      | Y         |
-| filter            | Query Flag          | Query Flag ("Y" for yes, "N" for no)          | QUERYFL   | Y         |
+| Settings Variable | Variable            | Default   | Required? |
+|-------------------|---------------------|-----------|-----------|
+| id                | Participant ID      | USUBJID   | Y         |
+| major             | Major Category      | AEBODYSYS | Y         |
+| minor             | Minor Category      | AEDECOD   | Y         |
+| group             | Group Variable      | ARM       | Y         |
+| filter            | AE Seriousness      | AESER     | Y         |
+| filter            | AE Severity         | AESEV     | Y         |
+| filter            | AE Relationship     | AEREL     | Y         |
+| filter            | AE Outcome          | AEOUT     | Y         |
+| filter            | Site ID             | SITEID    | Y         |
+| filter            | Treatment Arm       | ARM       | Y         |
+| filter            | Sex                 | SEX       | Y         |
+| filter            | Race                | RACE      | Y         |
+| filter            | Query Flag ("Y" for yes) | QUERYFL   | Y         |
 
 ## Settings Object
 ```
