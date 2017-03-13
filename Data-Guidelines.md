@@ -2,7 +2,7 @@
 AE Explorers are initialized using JSON data files that match the format created by [d3.csv()](https://github.com/mbostock/d3/wiki/CSV). The chart requires a data set with one record per adverse event with placeholder rows added for participants who didn't experience any adverse events over the course of the study. The chart uses column names from the AdAM data standard by default, but can be customized to work with any column names as long as the data structure is as expected. 
 
 # Default Chart
-The following columns data specification and settings are used to create an AE Explorer. 
+The following columns data specification and settings are used to create an AE Explorer. A sample chart using this configuration is found [here](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/ae-table/).
 
 ## Data Specification
 | Settings Variable | Variable            | Default   | Required? |
@@ -15,8 +15,8 @@ The following columns data specification and settings are used to create an AE E
 ## Settings Object
 No customization is needed to initialize a chart when the `data` object contains all default variables above. Just pass an empty object (`{}`) for `settings` and initialize the chart like so: `aeTable("body",{}).init(data)`
 
-# Data Specifications for Customized Chart with Queries
-The following data specs and chart settings can be used to create a chart with several custom filters, including Sex, Race and Query Status
+# Customized Chart with Queries
+The following data specs and chart settings can be used to create a chart with several custom filters, including Sex, Race and Query Status. A sample chart using this configuration is found [here](https://rhoinc.github.io/viz-library/examples/0011-safetyExplorer-queries/ae-table/).
 
 ## Data Specification
 | Settings Variable | Variable            | Default   | Required? |
