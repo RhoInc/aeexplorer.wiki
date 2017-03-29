@@ -68,7 +68,31 @@ Label for the details table header.
 
 An array of objects specifying categorical data filters to be included with the histogram. 
 
-**default:** `null`
+**default:** 
+```
+[   
+  {
+    'value_col': 'AESER',
+     'label': 'Serious?',
+     'type':'event'
+  },
+  {
+    'value_col': 'AESEV',
+    'label': 'Severity',
+    'type':'event'
+  },
+  {
+    'value_col': 'AEREL',
+    'label': 'Relationship',
+    'type':'event'
+  },
+  {
+    'value_col': 'AEOUT',
+    'label': 'Outcome',
+    'type':'event'
+  }
+]
+```
 
 #### filters[].value_col
 `character`
