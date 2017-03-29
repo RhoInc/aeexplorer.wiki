@@ -118,11 +118,11 @@ filters: [
 ```
  
 ## settings.groups
-`array` of `character`
+`array` of `objects`
 
-An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.maxGroups` levels are specified the chart throw an error and will not render.
+An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.maxGroups` levels are specified the chart throw an error and will not render. The array should be formatted as objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
 
-**default:** `null` (all possible levels are used)
+**default:** `[]` (all possible levels are used)
 
 ## settings.defaults
 
