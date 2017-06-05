@@ -126,7 +126,7 @@ An array specifying which levels of `settings.variables.groups` will appear as c
 
 ## settings.defaults
 
-an array of default settings regarding appearance of the tables
+an object containing default settings regarding appearance of the tables
 
 ### defaults.maxPrevalence
 
