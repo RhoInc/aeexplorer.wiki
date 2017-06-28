@@ -217,6 +217,6 @@ object specifying the margins for the difference diamonds plot
 ## settings.validation
 `boolean`
 
-Experimental setting that facilitates creation a comma-delimited data set of the current view of the data. 
+adds a link to download the summarized data in a comma-separated format, which exports a file named "`settings.variables.major`-`settings.variables.minor`-<current value of Summarize by control>.csv"
 
 **default:**  `false`
