@@ -74,22 +74,26 @@ An array of objects specifying categorical data filters to be included with the 
   {
     'value_col': 'AESER',
      'label': 'Serious?',
-     'type':'event'
+     'type':'event',
+     'start':[]
   },
   {
     'value_col': 'AESEV',
     'label': 'Severity',
-    'type':'event'
+    'type':'event',
+    'start':[]
   },
   {
     'value_col': 'AEREL',
     'label': 'Relationship',
-    'type':'event'
+    'type':'event',
+    'start':[]
   },
   {
     'value_col': 'AEOUT',
     'label': 'Outcome',
-    'type':'event'
+    'type':'event',
+    'start':[]
   }
 ]
 ```
@@ -116,6 +120,11 @@ filters: [
   {'value_col': 'AESER','label': 'Serious AE?','type': 'event' }
 ]
 ```
+
+#### filters[].start
+`array` of `characters`
+
+Specifies which values of the filter should be selected on the initial render. All values are shown if value is false-y.   
  
 ## settings.groups
 `array` of `objects`
