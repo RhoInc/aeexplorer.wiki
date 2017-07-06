@@ -223,6 +223,13 @@ object specifying the margins for the difference diamonds plot
 
 **default:** `{'left':5, 'right':5}`
 
+### plotSettings.summarizeBy
+`character`
+
+specifies whether to show "participant" rates or "event" rates by default
+
+**default:** `"participant"`
+
 ## settings.validation
 `boolean`
 
