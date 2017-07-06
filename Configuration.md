@@ -129,7 +129,7 @@ Specifies which values of the filter should be selected on the initial render. A
 ## settings.groups
 `array` of `objects`
 
-An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.maxGroups` levels are specified the chart throw an error and will not render. The array elements should be formatted as objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
+An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.defaults.maxGroups` levels are specified the chart throw an error and will not render. The array elements should be formatted as objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
 
 **default:** `[]` (all possible levels are used)
 
