@@ -198,7 +198,7 @@ height of the plot svg in pixels
 ### plotSettings.w
 `number`
 
-height of the plot svg in pixels 
+width of the plot svg in pixels 
 
 **default:** `200`
 
