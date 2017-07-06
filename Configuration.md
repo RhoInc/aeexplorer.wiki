@@ -1,5 +1,5 @@
 # Overview
-The most straightforward way to customize an AE Table is by using a settings object whose properties describe the chart's behavior and appearance. Parameters for the `settings` object are described in detail below. All defaults can be over-written by users when creating an AE Explorer. 
+The most straightforward way to customize an AE Table is by using a settings object whose properties describe the chart's behavior and appearance. Parameters for the `settings` object are described in detail below. All defaults can be over-written by users when creating an AE Explorer. f
 
 # settings
 
@@ -183,6 +183,13 @@ Object to specify how to identify placeholder rows for participants with no AEs.
 
 **default:** `{'value_col':"AEBODSYS", 'values':["NA"]}`
 
+## defaults.summarizeBy
+`character`
+
+specifies whether to show "participant" rates or "event" rates by default
+
+**default:** `"participant"`
+
 ## settings.plotSettings
 `object`
 
@@ -222,13 +229,6 @@ object specifying the dot plot margins
 object specifying the margins for the difference diamonds plot
 
 **default:** `{'left':5, 'right':5}`
-
-### plotSettings.summarizeBy
-`character`
-
-specifies whether to show "participant" rates or "event" rates by default
-
-**default:** `"participant"`
 
 ## settings.validation
 `boolean`
