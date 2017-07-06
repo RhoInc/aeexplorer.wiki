@@ -149,7 +149,7 @@ filters out any higher- and lower-level rows without at least one group rate abo
 
 specifies whether or not to render a column of graphical differences
 
-**default:** `'Show'`
+**default:** `true`
 
 ### defaults.totalCol
 
