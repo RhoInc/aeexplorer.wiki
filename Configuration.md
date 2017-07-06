@@ -183,7 +183,7 @@ Object to specify how to identify placeholder rows for participants with no AEs.
 
 **default:** `{'value_col':"AEBODSYS", 'values':["NA"]}`
 
-## defaults.summarizeBy
+### defaults.summarizeBy
 `character`
 
 specifies whether to show "participant" rates or "event" rates by default
