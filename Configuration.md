@@ -127,9 +127,9 @@ filters: [
 Specifies which values of the filter should be selected on the initial render. All values are shown if value is false-y.   
  
 ## settings.groups
-`array` of `objects`
+`array` of `objects` or `strings`
 
-An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.defaults.maxGroups` levels are specified the chart throw an error and will not render. The array elements should be formatted as objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
+An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.defaults.maxGroups` levels are specified the chart throw an error and will not render. The array elements should be formatted as either strings (e.g. `["Placebo", "Treatment A"]`) or objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
 
 **default:** `[]` (all possible levels are used)
 
@@ -155,9 +155,18 @@ specifies whether or not to render a column of graphical differences
 
 `boolean`
 
-specifies whether or not to render a column showing overall rates across all groups
+specifies whether or not to render a column and a point showing overall rates across all groups
 
 **default:** `true`
+
+### defaults.groupCols
+
+`boolean`
+
+specifies whether or not to render a columns and points showing group-level rates
+
+**default:** `true`
+
 
 ### defaults.prefTerms
 
