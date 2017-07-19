@@ -59,32 +59,36 @@ By entering the following settings {"validation": true}, users can download the 
 # Regression Tests
 ### Filters and Options
 * Confirm that clicking on the "+" to the left of each category name expands the dataset
-* Type a value into the search box and confirm that the table updates
+* Confirm that clicking on the “-“ to the left of each category name after it is expanded collapses the dataset
+* Type a value into the search box and confirm that the table updates to only show the categories that match the search term. Matching terms should be highlighted.
+* Confirm that the number of matching terms displays to the left of the search box
 * Delete the entered value from the search bar and confirm that table resets
-* Confirm that filters on events (e.g. Severity) are working as expected
+* Confirm that filters on events (e.g. Severity) are working as expected by filtering and then clicking on a category to display the underlying data listing to confirm that the data displayed matches the filtering
 * Confirm that entering a minimum prevalence will filter the data based on the entered threshold
-* Confirm that toggling between 'participant' and 'event' views work as expected
-	
+* Confirm that summarizing by 'participant' displays the number of participants who experienced an AE of the corresponding category by group
+* Confirm that summarizing by 'event' displays the number of events of the corresponding category by group
+
 ### Hovering
 * Hover over a value in a treatment group to see the number of participants affected out of n
-* Hover over a value in AE Rate by group to see the percentage of participants affected by group
-* Hover over a value in Difference Between Groups to see two treatments compared. This will highlight the bar containing the value in gray and reveal the count and percentage of both groups under their treatment name 
+* Hover over a value in ‘AE Rate by group’ to see the percentage of participants affected by group
+* Hover over a value in ‘Difference Between Groups’ to see two treatments compared and the overall difference between them. This will also highlight the bar containing the value in gray and reveal the count and percentage of both groups under their treatment name
+* Hover over the ‘E’ superscript beside one of the filter labels to display an explanation of an event filter
 
 ### Detailed Listing
-* Confirm that you can view a detailed listing of events by clicking on the title of a given row in the table, and that the current filters are applied as expected in the detail view
-* Confirm that the button that closes the detailed listing works as expected.
-* Confirm that when a filters are selected and the detailed view is accessed, the filters are working as expected
-	
+* Confirm that you can view a detailed listing of events by clicking on the category name of a given row in the table
+* Confirm that the ‘Return to the Summary View’ button brings you back to the original summary view.
+* Confirm that the section labeled ‘The listing is filtered as shown:’ displays the filters that were selected in the original summary view
+* Confirm that there is a sentence in the header stating ‘Details for x category name records’ that displays both the correct ‘x’ value for the number of records in the listing and ‘category name’
+
 ### Downloading Data
-* Confirm that entering the following settings in the CAT will show the option to download the data file: 
-`{"validation": true}`
+* Confirm that entering the following settings in the CAT will show the option to download the data file: `{"validation": true}`
 * Confirm that when downloading a CSV, the file will save as major term - minor term - participant/event
 * Confirm that when downloading a participant CSV, "participant" appears in the title
-* Confirm that when downloading an event CSV, "event" appears in the title 
+* Confirm that when downloading an event CSV, "event" appears in the title
 * Confirm that filtering the data will appear as filtered in the CSV download
 
 ### Settings
-* Confirm that the following settings set the serious event filter to default:
+* Confirm that the following settings set the serious event filter to ‘Y’ and make it the only filter to be displayed by default:
 `{"validation": true
 ,"variables":
 {"filters":
@@ -96,7 +100,7 @@ By entering the following settings {"validation": true}, users can download the 
 ]
 }
 }`
-* Confirm that the following settings summarize the data by participant on default: 
+* Confirm that the following settings summarize the data by participant on default:
 `{"validation": true
 ,"defaults":
 {"summarizeBy": "participant"}
