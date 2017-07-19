@@ -49,6 +49,64 @@ The Return to the Summary View button is only visible if users have clicked on t
  
 ## Filter by pre-selected characteristics
 The chart can be configured to have any number of data filters. Each specified filter has a drop-down menu that is used to filter the visit data that is displayed in the chart.
- 
+
+## View Treatment Groups
+The chart can be configured to show or hide any of the treatment groups found in the data. Showing only 1 treatment group will automatically hide the 'Difference Between Groups' column and the 'Total' column.
+
 ## Download the data
 By entering the following settings {"validation": true}, users can download the data as a CSV. The CSV file will contain all of the data if no filters have been utilized. If filters have been used, the CSV file will contain the resulting data. The CSV download will be named using the following convention: major term-minor term-summary variable. The summary variable can either be 'Participant' or 'Event", depending on what the user summarized the data by using the toggle in the menu.
+
+# Regression Tests
+### Filters and Options
+* Confirm that clicking on the "+" to the left of each category name expands the dataset
+* Type a value into the search box and confirm that the table updates
+* Delete the entered value from the search bar and confirm that table resets
+* Confirm that filters on events (e.g. Severity) are working as expected
+* Confirm that entering a minimum prevalence will filter the data based on the entered threshold
+* Confirm that toggling between 'participant' and 'event' views work as expected
+	
+### Hovering
+* Hover over a value in a treatment group to see the number of participants affected out of n
+* Hover over a value in AE Rate by group to see the percentage of participants affected by group
+* Hover over a value in Difference Between Groups to see two treatments compared. This will highlight the bar containing the value in gray and reveal the count and percentage of both groups under their treatment name 
+
+### Detailed Listing
+* Confirm that you can view a detailed listing of events by clicking on the title of a given row in the table, and that the current filters are applied as expected in the detail view
+* Confirm that the button that closes the detailed listing works as expected.
+* Confirm that when a filters are selected and the detailed view is accessed, the filters are working as expected
+	
+### Downloading Data
+* Confirm that entering the following settings in the CAT will show the option to download the data file: 
+`{"validation": true}`
+* Confirm that when downloading a CSV, the file will save as major term - minor term - participant/event
+* Confirm that when downloading a participant CSV, "participant" appears in the title
+* Confirm that when downloading an event CSV, "event" appears in the title 
+* Confirm that filtering the data will appear as filtered in the CSV download
+
+### Settings
+* Confirm that the following settings set the serious event filter to default:
+`{"validation": true
+,"variables":
+{"filters":
+[
+{"value_col": "AESER"
+,"label": "Srs?"
+,"type": "event"
+,"start": ["Y"]}
+]
+}
+}`
+* Confirm that the following settings summarize the data by participant on default: 
+`{"validation": true
+,"defaults":
+{"summarizeBy": "participant"}
+}`
+* Confirm that the following settings summarize the data by event on default:
+`{"validation": true
+,"defaults":
+{"summarizeBy": "event"}
+}`
+* Confirm that the following setting only shows treatment group totals and hides the 'Difference Between Groups' column: 
+`{"defaults":{"totalCol":true,"groupCols":false}}`
+* Confirm that the following setting only shows the placebo group and hides the 'total' and 'Difference Between Groups' columns:
+`{"groups":["Placebo"]}`
