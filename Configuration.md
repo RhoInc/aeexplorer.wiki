@@ -5,19 +5,19 @@ The most straightforward way to customize an AE Table is by using a settings obj
 
 `object`
 
-an object passed to `aeTable()` which controls the settings and appearance of the output. 
+Objects passed to `aeTable()` which controls the settings and appearance of the output. 
 
 ## settings.variables
 
 `object`
 
-an object that specifies how to map columns from the data file to the chart settings .
+Objects that specify how to map columns from the data file to the chart settings.
 
 ### variables.id
 
 `string`
 
-participant ID variable name
+Participant ID variable name
 
 **default:** `'USUBJID'`
 
@@ -25,7 +25,7 @@ participant ID variable name
 
 `string`
 
-higher-level term variable name
+Higher-level term variable name
 
 **default:** `'AEBODSYS'`
 
@@ -33,7 +33,7 @@ higher-level term variable name
 
 `string`
 
-lower-level term variable name
+Lower-level term variable name
 
 **default:** `'AEDECOD'`
 
@@ -41,32 +41,32 @@ lower-level term variable name
 
 `string`
 
-group variable name, each value of which displays in its own column in the AE table unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/Configuration#settingsgroups) is defined.  
+Group variable name, each value of which displays in its own column in the AE table unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/Configuration#settingsgroups) is defined  
 
 **default:** `'ARM'`
 
 ### variables.details
 
-`array` of `object`
+`array` of `objects`
 
-an array listing each variable to display in the detail listing; if empty or unspecified, all variables in input data file will appear in detail listing
+An array listing each variable to display in the detail listing; if empty or unspecified, all variables in input data file will appear in detail listing
 
 **default:** `[]`
 
 #### details[].value_col
 `character`
 
-Field in the `data` object to be in the details table.
+Field in the `data` object to be in the details table
 
 ### details[].label
 `character`
 
-Label for the details table header.  
+Label for the details table header  
 
 ### variables.filters
-`array`
+`array of objects`
 
-An array of objects specifying categorical data filters to be included with the histogram. 
+An array listing each variable with which to filter the data
 
 **default:** 
 ```
@@ -101,17 +101,17 @@ An array of objects specifying categorical data filters to be included with the 
 #### filters[].value_col
 `character`
 
-Field in the `data` object to be used for the filter. All values treated as categorical. 
+Field in the `data` object to be used for the filter; all values treated as categorical 
 
 #### filters[].label
 `character`
 
-Label for the filter.  
+Label for the filter  
 
 #### filters[].type
 `character`
 
-Specify whether the filter applies to participants or events, like so:
+Variable type, event-level or participant-level, e.g.
 
 ```
 var settings = 
@@ -124,18 +124,18 @@ filters: [
 #### filters[].start
 `array` of `characters`
 
-Specifies which values of the filter should be selected on the initial render. All values are shown if value is false-y.   
+Initial values on which the input sata will be filtered; no values are filtered and all values are shown if start is empty or false-y  
  
 ## settings.groups
 `array` of `objects` or `strings`
 
-An array specifying which levels of `settings.variables.groups` will appear as columns in the table. If more than `config.defaults.maxGroups` levels are specified the chart throw an error and will not render. The array elements should be formatted as either strings (e.g. `["Placebo", "Treatment A"]`) or objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
+An array specifying which levels of `settings.variables.group` will appear as columns in the AE table. If more levels are specified than `config.defaults.maxGroups` levels, the chart will throw an error and will not render. The array elements should be formatted as either strings (e.g. `["Placebo", "Treatment A"]`) or objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
 
 **default:** `[]` (all possible levels are used)
 
 ## settings.defaults
 
-an object containing default settings regarding appearance of the tables
+an object containing default settings affecting the appearance of the tables and defining other miscellaneous settings
 
 ### defaults.maxPrevalence
 
@@ -147,7 +147,7 @@ filters out any higher- and lower-level rows without at least one group rate abo
 
 `boolean`
 
-specifies whether or not to render a column of graphical differences
+specifies whether or not to render a column of graphical incidence differences
 
 **default:** `true`
 
@@ -155,7 +155,7 @@ specifies whether or not to render a column of graphical differences
 
 `boolean`
 
-specifies whether or not to render a column and a point showing overall rates across all groups
+specifies whether or not to render columns for each group 
 
 **default:** `true`
 
