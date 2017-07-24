@@ -41,7 +41,8 @@ const settings = {
         'variables': {
             'id': 'USUBJID',
             'major': 'AEBODSYS',
-            'minor': 'AEDECOD',            'group': 'ARM',
+            'minor': 'AEDECOD',            
+            'group': 'ARM',
             'filters': [
                 { 'value_col': 'AESER', 'label': 'Serious?', 'type': 'event' }, 
                 { 'value_col': 'AESEV', 'label': 'Severity','type': 'event' }, 
