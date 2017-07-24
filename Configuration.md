@@ -163,7 +163,7 @@ specifies whether or not to render a column and a point showing overall rates ac
 
 `boolean`
 
-specifies whether or not to render a columns and points showing group-level rates
+specifies whether or not to render columns and points showing group-level rates
 
 **default:** `true`
 
