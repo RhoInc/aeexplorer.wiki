@@ -135,19 +135,19 @@ An array specifying which levels of `settings.variables.group` will appear as co
 
 ## settings.defaults
 
-an object containing default settings affecting the appearance of the tables and defining other miscellaneous settings
+An object containing default settings affecting the appearance of the tables and defining other miscellaneous settings
 
 ### defaults.maxPrevalence
 
 `number`
 
-filters out any higher- and lower-level rows without at least one group rate above specified value
+Filters out any higher- and lower-level rows without at least one group rate above specified value
 
 ### defaults.diffCol
 
 `boolean`
 
-specifies whether or not to render a column of graphical incidence differences
+Specifies whether or not to render a column of graphical incidence differences
 
 **default:** `true`
 
@@ -155,7 +155,7 @@ specifies whether or not to render a column of graphical incidence differences
 
 `boolean`
 
-specifies whether or not to render columns for each group 
+Specifies whether or not to render a column of overall rates across all groups 
 
 **default:** `true`
 
@@ -163,7 +163,7 @@ specifies whether or not to render columns for each group
 
 `boolean`
 
-specifies whether or not to render a column and point showing group-level rates
+Specifies whether or not to render columns for each group
 
 **default:** `true`
 
@@ -172,7 +172,7 @@ specifies whether or not to render a column and point showing group-level rates
 
 `boolean`
 
-specifies whether or not to initially display all lower-level rows
+Specifies whether or not to initially display all lower-level rows
 
 **default:** `false`
 
@@ -180,7 +180,7 @@ specifies whether or not to initially display all lower-level rows
 
 `number`
 
-Maximum number of group levels allowed. Display gets ugly with more than a handful of columns, and browser performance deteriorates quickly (and may lock up) after a few dozen levels. 
+Maximum number of group levels allowed; display gets ugly with more than a handful of columns and browser performance deteriorates quickly (and may lock up) after a few dozen levels 
 
 **default:** `6`
 
@@ -188,60 +188,60 @@ Maximum number of group levels allowed. Display gets ugly with more than a handf
 
 `object`
 
-Object to specify how to identify placeholder rows for participants with no AEs. 
+Object that specifies how to identify placeholder rows for participants with no AEs 
 
 **default:** `{'value_col':"AEBODSYS", 'values':["NA"]}`
 
 ### defaults.summarizeBy
 `character`
 
-specifies whether to show "participant" rates or "event" rates by default
+Specifies whether to show "participant" rates or "event" rates by default
 
 **default:** `"participant"`
 
 ## settings.plotSettings
 `object`
 
-Object to specify the appearance of the plots embedded in the table rows.
+Object to specify the appearance of the plots embedded in the table rows
 
 ### plotSettings.h
 `number`
 
-height of the plot svg in pixels 
+Height of the plot svg in pixels 
 
 **default:** `15`
 
 ### plotSettings.w
 `number`
 
-width of the plot svg in pixels 
+Width of the plot svg in pixels 
 
 **default:** `200`
 
 ### plotSettings.r
 `number`
 
-radius of the plotted points in pixels 
+Radius of the plotted points in pixels 
 
 **default:** `7`
 
 ### plotSettings.margin
 `object`
 
-object specifying the dot plot margins
+Object specifying the dot plot margins
 
 **default:** `{'left':40, 'right':40}`
 
 ### plotSettings.diffMargin
 `object`
 
-object specifying the margins for the difference diamonds plot
+Object specifying the margins for the difference diamonds plot
 
 **default:** `{'left':5, 'right':5}`
 
 ## settings.validation
 `boolean`
 
-adds a link to download the summarized data in a comma-separated format, which exports a file named "`settings.variables.major`-`settings.variables.minor`-[current value of Summarize by control].csv"
+Adds a link to download the summarized data in a comma-separated format, which exports a file named "`settings.variables.major`-`settings.variables.minor`-[current value of Summarize by control].csv"
 
 **default:**  `false`
