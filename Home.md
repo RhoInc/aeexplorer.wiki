@@ -7,7 +7,7 @@ Users can click on any row in the table to create a listing like this:
 
 ![Example](https://github.com/RhoInc/aeexplorer/wiki/img/listing.PNG)
 
-The AE Table is an open source project built using standard web technology and will run in any modern web browser. The displays created are all dynamically linked to coded adverse event data which allows the tool to work with data from any adverse event coding system. The charts are created using [D3](http://www.d3js.org "D3.js").
+The AE Table is an open source project built using standard web technology and will run in any modern web browser. The displays created are all dynamically linked to coded adverse event data which allows the tool to work with data from any adverse event coding system, e.g. MedDRA. The charts are created using [D3](http://www.d3js.org "D3.js").
 
 The AE Table contains all of the information available in standard listings, but we apply interactive elements common in website design to give users the ability to search the data. The default view is a single-screen display of AEs grouped by the MedDRA System Organ Class. Dot plots portray the incidence in the different treatment groups. 
 
