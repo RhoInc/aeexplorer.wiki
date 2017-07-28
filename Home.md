@@ -28,6 +28,7 @@ Users can interact with the display in real time to:
 * Show details view
 * Return to summary view from details view
 * Filter the Safety Explorer for selected criteria, and see an updated chart (optional)
+* View treatment groups (optional)
 * Download the data to CSV
 
 
