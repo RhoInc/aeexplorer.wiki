@@ -143,6 +143,8 @@ An object containing default settings affecting the appearance of the tables and
 
 Filters out any higher- and lower-level rows without at least one group rate above specified value
 
+**default:** `0`
+
 ### defaults.diffCol
 
 `boolean`
