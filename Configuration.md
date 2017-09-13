@@ -1,5 +1,5 @@
 # Overview
-The most straightforward way to customize an AE Table is by using a settings object whose properties describe the chart's behavior and appearance. Parameters for the `settings` object are described in detail below. All defaults can be over-written by users when creating an AE Explorer. 
+The most straightforward way to customize an AE Explorer is by using a settings object whose properties describe the chart's behavior and appearance. Parameters for the `settings` object are described in detail below. All defaults can be over-written by users when creating an AE Explorer. 
 
 # settings
 
@@ -41,7 +41,7 @@ Lower-level term variable name
 
 `string`
 
-Group variable name, each value of which displays in its own column in the AE table unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/Configuration#settingsgroups) is defined  
+Group variable name, each value of which displays in its own column in the AE Explorer unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/Configuration#settingsgroups) is defined  
 
 **default:** `'ARM'`
 
@@ -129,7 +129,7 @@ Initial values on which the input sata will be filtered; no values are filtered 
 ## settings.groups
 `array` of `objects` or `strings`
 
-An array specifying which levels of `settings.variables.group` will appear as columns in the AE table. If more levels are specified than `config.defaults.maxGroups` levels, the chart will throw an error and will not render. The array elements should be formatted as either strings (e.g. `["Placebo", "Treatment A"]`) or objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
+An array specifying which levels of `settings.variables.group` will appear as columns in the AE Explorer. If more levels are specified than `config.defaults.maxGroups` levels, the chart will throw an error and will not render. The array elements should be formatted as either strings (e.g. `["Placebo", "Treatment A"]`) or objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
 
 **default:** `[]` (all possible levels are used)
 
