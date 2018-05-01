@@ -1,14 +1,13 @@
-
 ## Overview
 
-The AE Explorer Wiki contains technical details about usage of the tool. See the project [readme](https://github.com/RhoInc/aeexplorer/blob/master/README.md) for a non-technical overview of the tool, or [click here](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/ae-table/index.html) to a working example.
+The AE Explorer Wiki contains technical details about usage of the tool. See the project [readme](https://github.com/RhoInc/aeexplorer/blob/master/README.md) for a non-technical overview of the tool, or [click here](https://rhoinc.github.io/aeexplorer/build/test-page/) to a working example.
 
 ![Example](https://github.com/RhoInc/aeexplorer/wiki/img/example.PNG)
 
 
 ## Links
 
-- [Interactive Example](https://rhoinc.github.io/viz-library/examples/0008-safetyExplorer-default/ae-table/index.html)
+- [Interactive Example](https://rhoinc.github.io/aeexplorer/build/test-page/)
 - [Configuration](https://github.com/RhoInc/aeexplorer/wiki/Configuration) 
 - [API](https://github.com/RhoInc/aeexplorer/wiki/API)
 - [Technical Documentation](https://github.com/RhoInc/aeexplorer/wiki/Technical-Documentation) 
