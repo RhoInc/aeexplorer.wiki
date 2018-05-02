@@ -67,6 +67,8 @@ By entering the following settings {"validation": true}, users can download the 
 * Confirm that entering a minimum prevalence will filter the data based on the entered threshold
 * Confirm that summarizing by 'participant' displays the number of participants who experienced an AE of the corresponding category by group
 * Confirm that summarizing by 'event' displays the number of events of the corresponding category by group
+* Ensure that the aeexplorer looks good in viz-library
+* Confirm there is no column overlapping when bootstrap is toggled off/on
 
 ### Hovering
 * Hover over a value in a treatment group to see the number of participants affected out of n
@@ -79,6 +81,8 @@ By entering the following settings {"validation": true}, users can download the 
 * Confirm that the ‘Return to the Summary View’ button brings you back to the original summary view.
 * Confirm that the section labeled ‘The listing is filtered as shown:’ displays the filters that were selected in the original summary view
 * Confirm that there is a sentence in the header stating ‘Details for x category name records’ that displays both the correct ‘x’ value for the number of records in the listing and ‘category name’
+* Ensure details listing appears as normal before adding anything.
+* Add a details object, like in the example above, that has columns with and without a label and ensure that they show up by themselves and with the proper label when you view the details listing (see this issue for an example of labels: https://github.com/RhoInc/aeexplorer/issues/105)
 
 ### Downloading Data
 * Confirm that entering the following settings in the CAT will show the option to download the data file: `{"validation": true}`
