@@ -69,6 +69,10 @@ By entering the following settings {"validation": true}, users can download the 
 * Confirm that summarizing by 'event' displays the number of events of the corresponding category by group
 * Ensure that the aeexplorer looks good in viz-library
 * Confirm there is no column overlapping when bootstrap is toggled off/on
+* Confirm that you can no longer type characters in the prevalence input, and that the up and down buttons work as expected
+* Confirm that the graphics updates after each keystroke in the search and filter by prevalence inputs (instead of after focus leaves the input altogether)
+* Confirm that if there are no AEs that match the current filters - the error message thrown says "Error: No AEs found for the current filters. Update the filters to see results."
+* Confirm that when search is used, the highlights are now a nice bold, regal orange.
 
 ### Hovering
 * Hover over a value in a treatment group to see the number of participants affected out of n
@@ -83,6 +87,7 @@ By entering the following settings {"validation": true}, users can download the 
 * Confirm that there is a sentence in the header stating ‘Details for x category name records’ that displays both the correct ‘x’ value for the number of records in the listing and ‘category name’
 * Ensure details listing appears as normal before adding anything.
 * Add a details object, like in the example above, that has columns with and without a label and ensure that they show up by themselves and with the proper label when you view the details listing (see this issue for an example of labels: https://github.com/RhoInc/aeexplorer/issues/105)
+* Confirm in CAT with the following settings: { defaults:{webchartsDetailTable:true}} that the detail table view (accessed by clicking the label of any row in the summary table), is rendered using a webcharts table, and that sort, search, pagination and export work as expected.
 
 ### Downloading Data
 * Confirm that entering the following settings in the CAT will show the option to download the data file: `{"validation": true}`
@@ -118,3 +123,16 @@ By entering the following settings {"validation": true}, users can download the 
 `{"defaults":{"totalCol":true,"groupCols":false}}`
 * Confirm that the following setting only shows the placebo group and hides the 'total' and 'Difference Between Groups' columns:
 `{"groups":["Placebo"]}`
+* Confirm that when grouping by RACE, yellow is no longer the color that appears
+* Confirm that adding 2+ values to each component (id, major, minor and groups) of the variableOptions array described above adds a new control.
+* Confirm that multiple filters are created if more than one variableOptions array is provided, and that they both work as expected.
+* Confirm that the new variableOption controls work before and after filtering, searching, and changing the summarizeBy option.
+* Confirm that the value for the default variable appears in the variable control even if it is not specified in config (as described in the previous comment). That is, ARM appears in the groups control with these settings: 
+{
+    variables:{group:"ARM"},
+    variableOptions:{
+      group:["RACE","SEX"]
+  },
+};
+* Confirm in CAT that margins are drawn for the dot plot when plotSettings.margin is specified. Just tweak the following settings object, and confirm that the margin changes as expected: {plotSettings: {margin: {left: 40, right: 40}}}
+
