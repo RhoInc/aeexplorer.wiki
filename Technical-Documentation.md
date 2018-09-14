@@ -60,7 +60,7 @@ By entering the following settings {"validation": true}, users can download the 
 ### Filters and Options
 * Confirm that clicking on the "+" to the left of each category name expands the dataset
 * Confirm that clicking on the “-“ to the left of each category name after it is expanded collapses the dataset
-* Type a value into the search box and confirm that the table updates to only show the categories that match the search term. Matching terms should be highlighted.
+* Type a value into the search box and confirm that the table updates to only show the categories that match the search term. Matching terms should be highlighted in bold, regal orange.
 * Confirm that the number of matching terms displays to the left of the search box
 * Delete the entered value from the search bar and confirm that table resets
 * Confirm that filters on events (e.g. Severity) are working as expected by filtering and then clicking on a category to display the underlying data listing to confirm that the data displayed matches the filtering
@@ -72,7 +72,6 @@ By entering the following settings {"validation": true}, users can download the 
 * Confirm that the "Filter by prevalence" field no longer accepts letters in the prevalence input, and that the up and down buttons work as expected
 * Confirm that the graphic updates after each keystroke in the search and filter by prevalence inputs (instead of after focus leaves the input altogether)
 * Confirm that if there are no AEs that match the current filters - the error message thrown says "Error: No AEs found for the current filters. Update the filters to see results."
-* Confirm that when search is used, the highlights are now a nice bold, regal orange.
 
 ### Hovering
 * Hover over a value in a treatment group to see the number of participants affected out of n
@@ -124,10 +123,10 @@ By entering the following settings {"validation": true}, users can download the 
 * Confirm that the following setting only shows the placebo group and hides the 'total' and 'Difference Between Groups' columns:
 `{"groups":["Placebo"]}`
 * Confirm that when grouping by RACE, yellow is no longer the color that appears
-* Confirm that adding 2+ values to each component (id, major, minor and groups) of the variableOptions array described above adds a new control.
+* Confirm that adding 2+ values to each component (id, major, minor and groups) of the variableOptions array adds a new control.
 * Confirm that multiple filters are created if more than one variableOptions array is provided, and that they both work as expected.
 * Confirm that the new variableOption controls work before and after filtering, searching, and changing the summarizeBy option.
-* Confirm that the value for the default variable appears in the variable control even if it is not specified in config (as described in the previous comment). That is, ARM appears in the groups control with these settings: 
+* Confirm that the value for the default variable appears in the variable control even if it is not specified in config. That is, ARM appears in the groups control with these settings: 
 {
     variables:{group:"ARM"},
     variableOptions:{
