@@ -70,7 +70,7 @@ By entering the following settings {"validation": true}, users can download the 
 * Ensure that the aeexplorer looks good in viz-library
 * Confirm there is no column overlapping when bootstrap is toggled off/on
 * Confirm that you can no longer type characters in the prevalence input, and that the up and down buttons work as expected
-* Confirm that the graphics updates after each keystroke in the search and filter by prevalence inputs (instead of after focus leaves the input altogether)
+* Confirm that the graphic updates after each keystroke in the search and filter by prevalence inputs (instead of after focus leaves the input altogether)
 * Confirm that if there are no AEs that match the current filters - the error message thrown says "Error: No AEs found for the current filters. Update the filters to see results."
 * Confirm that when search is used, the highlights are now a nice bold, regal orange.
 
