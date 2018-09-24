@@ -219,7 +219,7 @@ Specifies whether to show "participant" rates or "event" rates by default
 ### defaults.webchartsDetailTable
 `boolean`
 
-Specifies whether to renderer the details table using a webcharts table with search and sort capabilities (as opposed to the simple default table without interactivity).
+Specifies whether to renderer the details table using a webcharts table with search and sort capabilities (as opposed to the simple default table without interactivity). Added in v3.3.0.
 
 **default:** `false`
 
