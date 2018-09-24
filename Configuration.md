@@ -131,6 +131,7 @@ Initial values on which the input sata will be filtered; no values are filtered 
 
 Allows users to specify options for the 4 key data mapping settings (`id`, `major`, `minor`, `group`) defined in the `variable` object above. Whenever more than one option is specified for a setting, an interactive control is added allowing users to update the chart after it is drawn. Added in v3.3.0.
 
+**default:**
 ```
  variableOptions: {
         id: [],
