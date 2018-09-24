@@ -126,6 +126,20 @@ filters: [
 
 Initial values on which the input sata will be filtered; no values are filtered and all values are shown if start is empty or false-y  
  
+## settings.variableOptions
+`object`
+
+Allows users to specify options for the 4 key data mapping settings (`id`, `major`, `minor`, `group`) defined in the `variable` object above. Whenever more than one option is specified for a setting, an interactive control is added allowing users to update the chart after it is drawn. Added in v3.3.0.
+
+```
+ variableOptions: {
+        id: [],
+        major: [],
+        minor: [],
+        group: []
+    },
+```
+
 ## settings.groups
 `array` of `objects` or `strings`
 
@@ -200,6 +214,13 @@ Object that specifies how to identify placeholder rows for participants with no 
 Specifies whether to show "participant" rates or "event" rates by default
 
 **default:** `"participant"`
+
+### defaults.webchartsDetailTable
+`boolean`
+
+Specifies whether to renderer the details table using a webcharts table with search and sort capabilities (as opposed to the simple default table without interactivity).
+
+**default:** `false`
 
 ## settings.plotSettings
 `object`
