@@ -5,267 +5,257 @@ The most straightforward way to customize an AE Explorer is by using a settings 
 
 `object`
 
-Objects passed to `aeTable()` which controls the settings and appearance of the output. 
+Objects passed to `aeTable()` which controls the settings and appearance of the output. The sections below describe each aeexplorer setting as of version 3.4.0.
 
 ## settings.variables
-
 `object`
 
-Objects that specify how to map columns from the data file to the chart settings.
+an object that specifies how to map columns from the data file to the chart settings
 
-### variables.id
-
+### settings.variables.id
 `string`
 
-Participant ID variable name
+ID
 
-**default:** `'USUBJID'`
+**default:** `"USUBJID"`
 
-### variables.major
-
+### settings.variables.major
 `string`
 
-Higher-level term variable name
+Major Category
 
-**default:** `'AEBODSYS'`
+**default:** `"AEBODSYS"`
 
-### variables.minor
-
+### settings.variables.minor
 `string`
 
-Lower-level term variable name
+Minor Category
 
-**default:** `'AEDECOD'`
+**default:** `"AEDECOD"`
 
-### variables.group
-
+### settings.variables.group
 `string`
 
-Group variable name, each value of which displays in its own column in the AE Explorer unless [`settings.groups`](https://github.com/RhoInc/aeexplorer/wiki/Configuration#settingsgroups) is defined  
+Group
 
-**default:** `'ARM'`
+**default:** `"ARM"`
 
-### variables.details
+### settings.variables.details
+`array`
 
-`array` of `objects`
+Details
 
-An array listing each variable to display in the detail listing; if empty or unspecified, all variables in input data file will appear in detail listing
+**default:** none
 
-**default:** `[]`
+### settings.variables.filters
+`array`
 
-#### details[].value_col
-`character`
-
-Field in the `data` object to be in the details table
-
-### details[].label
-`character`
-
-Label for the details table header  
-
-### variables.filters
-`array of objects`
-
-An array listing each variable with which to filter the data
+Filters
 
 **default:** 
 ```
-[   
+[
   {
-    'value_col': 'AESER',
-     'label': 'Serious?',
-     'type':'event',
-     'start':[]
+    "value_col": "AESER",
+    "label": "Serious?",
+    "type": "event",
+    "start": null
   },
   {
-    'value_col': 'AESEV',
-    'label': 'Severity',
-    'type':'event',
-    'start':[]
+    "value_col": "AESEV",
+    "label": "Severity",
+    "type": "event",
+    "start": null
   },
   {
-    'value_col': 'AEREL',
-    'label': 'Relationship',
-    'type':'event',
-    'start':[]
+    "value_col": "AEREL",
+    "label": "Relationship",
+    "type": "event",
+    "start": null
   },
   {
-    'value_col': 'AEOUT',
-    'label': 'Outcome',
-    'type':'event',
-    'start':[]
+    "value_col": "AEOUT",
+    "label": "Outcome",
+    "type": "event",
+    "start": null
   }
 ]
 ```
 
-#### filters[].value_col
-`character`
 
-Field in the `data` object to be used for the filter; all values treated as categorical 
 
-#### filters[].label
-`character`
-
-Label for the filter  
-
-#### filters[].type
-`character`
-
-Variable type, event-level or participant-level, e.g.
-
-```
-var settings = 
-filters: [
-  {'value_col': 'SITEID','label': 'Site ID','type': 'participant' },
-  {'value_col': 'AESER','label': 'Serious AE?','type': 'event' }
-]
-```
-
-#### filters[].start
-`array` of `characters`
-
-Initial values on which the input sata will be filtered; no values are filtered and all values are shown if start is empty or false-y  
- 
 ## settings.variableOptions
 `object`
 
-Allows users to specify options for the 4 key data mapping settings (`id`, `major`, `minor`, `group`) defined in the `variable` object above. Whenever more than one option is specified for a setting, an interactive control is added allowing users to update the chart after it is drawn. Added in v3.3.0.
+An object that specifies valid options for the primary variable mappings (id, major, minor and groups). When 2+ options are specified for any given mapping, a control is drawn so that the user can interactively update chart to use any of the options.
 
-**default:**
-```
- variableOptions: {
-        id: [],
-        major: [],
-        minor: [],
-        group: []
-    },
-```
+### settings.variableOptions.major
+`array`
+
+Major variable options
+
+**default:** none
+
+### settings.variableOptions.minor
+`array`
+
+Minor variable options
+
+**default:** none
+
+### settings.variableOptions.group
+`array`
+
+Group variable options
+
+**default:** none
+
+### settings.variableOptions.id
+`array`
+
+ID variable options
+
+**default:** none
+
+
 
 ## settings.groups
-`array` of `objects` or `strings`
+`array`
 
-An array specifying which levels of `settings.variables.group` will appear as columns in the AE Explorer. If more levels are specified than `config.defaults.maxGroups` levels, the chart will throw an error and will not render. The array elements should be formatted as either strings (e.g. `["Placebo", "Treatment A"]`) or objects with a key value matching the group level (e.g. `[{key:"Placebo"},{"key":"Treatment A"}]`)
+An array specifying which levels of settings.variables.groups will appear as columns in the table.
 
-**default:** `[]` (all possible levels are used)
+**default:** none
+
+
+
+## settings.colors
+`array`
+
+an array of colors that control the color of each group in the table
+
+**default:** 
+```
+[
+  "#377EB8",
+  "#4DAF4A",
+  "#984EA3",
+  "#FF7F00",
+  "#A65628",
+  "#F781BF",
+  "#E41A1C"
+]
+```
+
+
 
 ## settings.defaults
+`object`
 
-An object containing default settings affecting the appearance of the tables and defining other miscellaneous settings
+an object containing default settings regarding appearance of the tables
 
-### defaults.maxPrevalence
+### settings.defaults.placeholderFlag
+`object`
 
+Placeholder Rows Definition
+
+
+
+### settings.defaults.maxPrevalence
 `number`
 
-Filters out any higher- and lower-level rows without at least one group rate above specified value
+Maximum Prevelance
 
 **default:** `0`
 
-### defaults.diffCol
-
-`boolean`
-
-Specifies whether or not to render a column of graphical incidence differences
-
-**default:** `true`
-
-### defaults.totalCol
-
-`boolean`
-
-Specifies whether or not to render a column of overall rates across all groups 
-
-**default:** `true`
-
-### defaults.groupCols
-
-`boolean`
-
-Specifies whether or not to render columns for each group
-
-**default:** `true`
-
-
-### defaults.prefTerms
-
-`boolean`
-
-Specifies whether or not to initially display all lower-level rows
-
-**default:** `false`
-
-### defaults.maxGroups
-
+### settings.defaults.maxGroups
 `number`
 
-Maximum number of group levels allowed; display gets ugly with more than a handful of columns and browser performance deteriorates quickly (and may lock up) after a few dozen levels 
+Maximum Group Count
 
 **default:** `6`
 
-### defaults.placeholderFlag
+### settings.defaults.totalCol
+`boolean`
 
-`object`
+Show Total Column?
 
-Object that specifies how to identify placeholder rows for participants with no AEs 
+**default:** `true`
 
-**default:** `{'value_col':"AEBODSYS", 'values':["NA"]}`
+### settings.defaults.diffCol
+`boolean`
 
-### defaults.summarizeBy
-`character`
+Show Difference Column?
 
-Specifies whether to show "participant" rates or "event" rates by default
+**default:** `true`
+
+### settings.defaults.prefTerms
+`boolean`
+
+Show All Preferred Terms?
+
+**default:** `false`
+
+### settings.defaults.summarizeBy
+`string`
+
+Data Summary Type
 
 **default:** `"participant"`
 
-### defaults.webchartsDetailTable
+### settings.defaults.webchartsDetailsTable
 `boolean`
 
-Specifies whether to renderer the details table using a webcharts table with search and sort capabilities (as opposed to the simple default table without interactivity). Added in v3.3.0.
+Data Summary Type
 
 **default:** `false`
+
+
 
 ## settings.plotSettings
 `object`
 
-Object to specify the appearance of the plots embedded in the table rows
+Object to specify the appearance of the plots embedded in the table rows.
 
-### plotSettings.h
+### settings.plotSettings.h
 `number`
 
-Height of the plot svg in pixels 
+Height
 
 **default:** `15`
 
-### plotSettings.w
+### settings.plotSettings.w
 `number`
 
-Width of the plot svg in pixels 
+Width
 
 **default:** `200`
 
-### plotSettings.r
+### settings.plotSettings.r
 `number`
 
-Radius of the plotted points in pixels 
+Radius
 
 **default:** `7`
 
-### plotSettings.margin
+### settings.plotSettings.margin
 `object`
 
-Object specifying the dot plot margins
+Dot Plot Margins
 
-**default:** `{'left':40, 'right':40}`
 
-### plotSettings.diffMargin
+
+### settings.plotSettings.diffMargin
 `object`
 
-Object specifying the margins for the difference diamonds plot
+Difference Plot Margins
 
-**default:** `{'left':5, 'right':5}`
+
+
+
 
 ## settings.validation
 `boolean`
 
-Adds a link to download the summarized data in a comma-separated format, which exports a file named "`settings.variables.major`-`settings.variables.minor`-[current value of Summarize by control].csv"
+adds a link to download the summarized data in a comma-separated format
 
-**default:**  `false`
+**default:** `false`
